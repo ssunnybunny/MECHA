@@ -5,6 +5,7 @@ using Unity.VisualScripting;
 using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static UnityEditor.Searcher.SearcherWindow.Alignment;
 using static UnityEngine.RuleTile.TilingRuleOutput;
 
 namespace MECHA
@@ -58,6 +59,8 @@ namespace MECHA
             UnmapActionsbyPath();
             DisableInputActionsbyPath();
         }
+		private float horizontal;
+		private float vertical;
 
 
         private void GetInputFilebyReference()
@@ -93,14 +96,30 @@ namespace MECHA
 		private void PumPlayerMovement(InputAction.CallbackContext context)
 		{
 			moveInput = context.ReadValue<Vector2>();
-			Debug.Log(moveInput);
+			if (moveInput.y > 0.5f) { 
+				moveInput = new Vector2(moveInput.x, 1);}
+
+			if (moveInput.y < -0.5f) { 
+				moveInput = new Vector2(moveInput.x, -1);}
+
+
+			if (moveInput.x > 0.5f) { 
+				moveInput = new Vector2(1, moveInput.y);}
+
+			if (moveInput.x < -0.5f) { 
+				moveInput = new Vector2(-1, moveInput.y);}
+
+
+
         }
 
         void Movement() 
 		{
-			float horizontal = moveInput.x;
-			float vertical = moveInput.y;
-			rb.linearVelocity = new Vector2(horizontal * PlayerMovementSpeed, vertical * PlayerMovementSpeed);
+			horizontal = moveInput.x;
+			//if (horizontal > 0.5f) horizontal = 1;
+            vertical = moveInput.y;
+            //if (vertical > 0.5f) vertical = 1;
+            rb.linearVelocity = new Vector2(horizontal * PlayerMovementSpeed, vertical * PlayerMovementSpeed);
 
 			if (MovementTime <= 0.01f)
 		{

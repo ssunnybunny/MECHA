@@ -5,12 +5,15 @@ namespace MECHA.GUI
 {
 	public class MenuButtons : MonoBehaviour
 	{
-        public void Update()
+		void Start()
         {
-            if (Input.GetKeyDown(KeyCode.O)) { Debug.Log("HardModeEnabled"); Global.canhard = true; hardbutton.SetActive(true); }
-            if (Input.GetKeyDown(KeyCode.P)) { if (Global.hard) Debug.Log("HardModeOn"); }
-        }
-        void Start() { if (Global.canhard) {hardbutton.SetActive(true);} if(Global.seenstart){ starttxt.SetActive(false);}}
+            Global.canhard = true;
+            if (Global.canhard && hardbutton) 
+			{hardbutton.SetActive(true);}
+
+			if (Global.seenstart && starttxt) 
+			{starttxt.SetActive(false);}
+		}
 
 		[SerializeField] GameObject starttxt;
 		public void StartText() 
@@ -31,8 +34,6 @@ namespace MECHA.GUI
 		public void StartButton()
 		{
 			SceneManager.LoadScene("Map");
-			//Global.FirstSceneLoaded = false;
-			//StartCoroutine(FirstLoadingScreen());
 		}
 
 		public void MenuScene() 
@@ -116,15 +117,21 @@ namespace MECHA.GUI
 
         public void hardactive()
         {
-            if (Global.canhard && !Global.hard) { Global.hard = true; inferno.SetActive(true); Debug.Log("b"); hardctive.SetActive(false); harddective.SetActive(true); }
+            if (Global.canhard && !Global.hard) 
+			{ Global.hard = true; 
+				inferno.SetActive(true); 
+				hardctive.SetActive(false); 
+				harddective.SetActive(true); }
         }
         public void harddeactive()
         {
-            if (Global.canhard && Global.hard) { Global.hard = false; inferno.SetActive(false); Debug.Log("a"); harddective.SetActive(false); hardctive.SetActive(true); }
+            if (Global.canhard && Global.hard) 
+			{ Global.hard = false; 
+				inferno.SetActive(false); 
+				harddective.SetActive(false); 
+				hardctive.SetActive(true); }
         }
 
-        public void PrintA() { Debug.Log("LogA"); }
-        public void PrintB() { Debug.Log("LogB"); }
 
     }
 }

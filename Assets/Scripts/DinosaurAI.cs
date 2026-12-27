@@ -11,7 +11,10 @@ namespace MECHA
 		void Awake()
 		{
 			Global.alive = true;
-			if (Global.hard) { Debug.Log("hardOn"); difficulty = 3; } else { Debug.Log("hardOff"); difficulty = 1; }
+			if (Global.hard) 
+			{
+				difficulty = 3; } else { 
+				difficulty = 1; }
 			dinovida = 3;
 			x = 0;
 			xdone = false;
@@ -61,10 +64,8 @@ namespace MECHA
 
 		IEnumerator Attack()
 		{
-			Debug.Log("start fire");
 			transform.position = new Vector3(0, 20, 0);
 			yield return new WaitForSeconds(2f);
-			Debug.Log("dash");
 			for (int i = 0;  i <= 40; i++)
 			{
 				transform.position = transform.position + new Vector3(0, -1f, 0);
@@ -82,11 +83,9 @@ namespace MECHA
 		}
 		IEnumerator Idle()
 		{
-			Debug.Log("idle");
 			if (difficulty == 1) { decider1 = Random.Range(1, 4); }
 			if (difficulty == 2) { decider1 = Random.Range(1, 4); decider2 = Random.Range(1, 4); if (decider1 == decider2 && decider2 != 4) { decider2++; } else if (decider1 == decider2 && decider2 == 4) { decider2--; } }
 			if (difficulty == 3) { decider1 = Random.Range(1, 4); }
-			Debug.Log("start warning");
 			if (difficulty == 1) switch (decider1) 
 			{
 			case 1: StartCoroutine(FireA()); break;
@@ -138,7 +137,6 @@ namespace MECHA
 
 		IEnumerator FireA()
 		{
-			Debug.Log("Fire1");
 			for (int i = 0; i <= 8; i++)
 			{
 				awarning1.SetActive(true);
@@ -154,7 +152,6 @@ namespace MECHA
 
 		IEnumerator FireB()
 		{
-			Debug.Log("Fire2");
 			for (int i = 0; i <= 8; i++)
 			{
 				awarning2.SetActive(true);
@@ -170,7 +167,6 @@ namespace MECHA
 
 		IEnumerator FireC()
 		{
-			Debug.Log("Fire3");
 			for (int i = 0; i <= 8; i++)
 			{
 				awarning3.SetActive(true);
@@ -186,7 +182,6 @@ namespace MECHA
 
 		IEnumerator FireD()
 		{
-			Debug.Log("Fire4");
 			for (int i = 0; i <= 8; i++)
 			{
 				awarning4.SetActive(true);
@@ -203,7 +198,6 @@ namespace MECHA
 
 		IEnumerator Roar() 
 		{
-		Debug.Log("roar");
 		spritedefault.SetActive(false);
 		spriteroar.SetActive(true);
 		RoarScream();
