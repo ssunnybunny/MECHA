@@ -3,10 +3,10 @@ using UnityEngine;
 
 namespace MECHA
 {
-#pragma warning disable UAL0010 // Class is not cleaned up
+#pragma warning disable UAL0010
     static class Global
     {
-#pragma warning disable UAL0013 // Property or event is not cleaned up
+#pragma warning disable UAL0013
         public static bool alive;
 		public static bool hard;
 		public static bool canhard;

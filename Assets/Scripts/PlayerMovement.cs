@@ -116,9 +116,7 @@ namespace MECHA
         void Movement() 
 		{
 			horizontal = moveInput.x;
-			//if (horizontal > 0.5f) horizontal = 1;
             vertical = moveInput.y;
-            //if (vertical > 0.5f) vertical = 1;
             rb.linearVelocity = new Vector2(horizontal * PlayerMovementSpeed, vertical * PlayerMovementSpeed);
 
 			if (MovementTime <= 0.01f)
