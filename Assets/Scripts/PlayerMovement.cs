@@ -1,12 +1,7 @@
 using System;
-using System.Xml.Linq;
 using Unity.Cinemachine;
-using Unity.VisualScripting;
-using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEditor.Searcher.SearcherWindow.Alignment;
-using static UnityEngine.RuleTile.TilingRuleOutput;
 
 namespace MECHA
 {
