@@ -1,5 +1,10 @@
+using System;
+using System.Xml.Linq;
+using Unity.Cinemachine;
 using Unity.VisualScripting;
+using UnityEditor.Rendering;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using static UnityEngine.RuleTile.TilingRuleOutput;
 
 namespace MECHA
@@ -7,6 +12,7 @@ namespace MECHA
 	public class PlayerMovement : MonoBehaviour
 	{
 		private Rigidbody2D rb;
+		private PumInputs pumInputs;
 
 		void Start()
 		{
@@ -34,10 +40,66 @@ namespace MECHA
 		public bool IsMovingRight;
 		[SerializeField] private float MovementTime;
 		[SerializeField] public float PlayerMovementSpeed = 3f;
-		void Movement() 
+
+
+
+        private void Awake()
+        {
+            GetInputFilebyReference();
+        }
+        private void OnEnable()
+        {
+            EnableInputActionsbyPath();
+            MapActionsbyPath();
+        }
+
+        private void OnDisable()
+        {
+            UnmapActionsbyPath();
+            DisableInputActionsbyPath();
+        }
+
+
+        private void GetInputFilebyReference()
+        {
+            pumInputs = new PumInputs();
+        }
+
+        private void MapActionsbyPath()
+        {
+            pumInputs.pumPlayer.Move.started += PumPlayerMovement;
+            pumInputs.pumPlayer.Move.performed += PumPlayerMovement;
+            pumInputs.pumPlayer.Move.canceled += PumPlayerMovement;
+        }
+
+        private void EnableInputActionsbyPath()
+        {
+            pumInputs.pumPlayer.Move.Enable();
+        }
+
+        private void DisableInputActionsbyPath()
+        {
+            pumInputs.pumPlayer.Move.Disable();
+        }
+
+        private void UnmapActionsbyPath()
+        {
+            pumInputs.pumPlayer.Move.started -= PumPlayerMovement;
+            pumInputs.pumPlayer.Move.performed -= PumPlayerMovement;
+            pumInputs.pumPlayer.Move.canceled -= PumPlayerMovement;
+        }
+
+
+		private void PumPlayerMovement(InputAction.CallbackContext context)
 		{
-			float horizontal = Input.GetAxisRaw("Horizontal");
-			float vertical = Input.GetAxisRaw("Vertical");
+			moveInput = context.ReadValue<Vector2>();
+			Debug.Log(moveInput);
+        }
+
+        void Movement() 
+		{
+			float horizontal = moveInput.x;
+			float vertical = moveInput.y;
 			rb.linearVelocity = new Vector2(horizontal * PlayerMovementSpeed, vertical * PlayerMovementSpeed);
 
 			if (MovementTime <= 0.01f)
@@ -53,7 +115,7 @@ namespace MECHA
 			animator.SetBool("IsWalkingDown", false);
 		}
 
-		if (Input.GetAxisRaw("Horizontal") > 0)
+		if (horizontal > 0)
 		{
 			IsMovingRight = true;
 			animator.SetBool("IsWalkingRight", true);
@@ -62,7 +124,7 @@ namespace MECHA
 			animator.SetBool("IsWalkingLeft", false);
 			animator.SetBool("IsIdle", false);
 		}
-		if (Input.GetAxisRaw("Horizontal") < 0)
+		if (horizontal < 0)
 		{
 			IsMovingLeft = true;
 			animator.SetBool("IsWalkingLeft", true);
@@ -71,7 +133,7 @@ namespace MECHA
 			animator.SetBool("IsWalkingRight", false);
 			animator.SetBool("IsIdle", false);
 		}
-		if (Input.GetAxisRaw("Vertical") > 0)
+		if (vertical > 0)
 		{
 			IsMovingUp = true;
 			animator.SetBool("IsWalkingUp", true);
@@ -80,7 +142,7 @@ namespace MECHA
 			animator.SetBool("IsWalkingLeft", false);
 			animator.SetBool("IsIdle", false);
 		}
-		if (Input.GetAxisRaw("Vertical") < 0)
+		if (vertical < 0)
 		{
 			IsMovingDown = true;
 			animator.SetBool("IsWalkingDown", true);
@@ -111,7 +173,9 @@ namespace MECHA
 
 		[SerializeField] bool damage;
 		[SerializeField] float damagetime;
-		void OnTriggerEnter2D(Collider2D sf)
+        private Vector2 moveInput;
+
+        void OnTriggerEnter2D(Collider2D sf)
 		{
 			if(!damage){if (sf.gameObject.CompareTag("dino"))
 			{
