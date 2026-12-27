@@ -20,14 +20,10 @@ namespace MECHA.GUI
 		if (Global.night) { darknight.SetActive(true); }
 		if (Global.hard) { inferno.SetActive(true); }
 		DinoSlider.value = Global.dinovol; 
-			//Global.dinovol = DinoSlider.value;
 		DinoSPEED.value = Global.dinospeed; 
-			//Global.dinospeed = DinoSPEED.value;
 		DinoDASH.value = Global.dinodash; 
-			//Global.dinodash = DinoDASH.value;
 		DinoCD.value = Global.dinocd; 
-		MUSSlider.value = Global.musvol; 
-			//Global.dinocd = DinoCD.value;
+		if(MUSSlider){MUSSlider.value = Global.musvol;} 
 		if(Global.hasseenlore){ starttxt.SetActive(false);}
 		
 		if(Global.trophynorm){trophynorm.SetActive(true);}
